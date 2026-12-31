@@ -1,0 +1,315 @@
+{
+ "server": "Sidechair",
+ "checked": "2026-12-31",
+ "tools": [
+  {
+   "name": "explain",
+   "title": "Explain a topic",
+   "description": "Returns the definitions, matching lessons and written explainer for a topic. Education only.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "topic": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "A term or short question, for example what is a wick."
+     }
+    },
+    "required": [
+     "topic"
+    ],
+    "additionalProperties": true
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_bars",
+   "title": "Price bars",
+   "description": "Returns recent price bars for a symbol and timeframe, live on Pro and delayed on Free.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "Ticker, for example SPY or BTC."
+     },
+     "timeframe": {
+      "type": "string",
+      "enum": [
+       "1s",
+       "5s",
+       "15s",
+       "30s",
+       "1m",
+       "5m",
+       "15m",
+       "1h",
+       "4h",
+       "1D",
+       "1W"
+      ]
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500,
+      "description": "Newest bars to return. Default 200."
+     }
+    },
+    "required": [
+     "symbol",
+     "timeframe"
+    ],
+    "additionalProperties": true
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_book",
+   "title": "Market depth",
+   "description": "Returns live depth for a symbol: resting bids and asks by price, best first (Pro).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "Ticker, for example BTC, ETH or SPY."
+     },
+     "levels": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Price levels a side. Default 20."
+     }
+    },
+    "required": [
+     "symbol"
+    ],
+    "additionalProperties": true
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_lesson",
+   "title": "Read a lesson",
+   "description": "Returns the text of one lesson.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "course": {
+      "type": "string",
+      "description": "A course id from list_courses."
+     },
+     "slug": {
+      "type": "string",
+      "description": "A lesson slug from list_courses."
+     }
+    },
+    "required": [
+     "course",
+     "slug"
+    ],
+    "additionalProperties": true
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_levels",
+   "title": "Options levels",
+   "description": "Returns daily options levels for an optionable ticker or index such as SPY, QQQ or SPX (Pro).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "symbol": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "SPY, QQQ, SPX or another optionable ticker."
+     },
+     "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "One session, YYYY-MM-DD. Omit for the latest sessions."
+     }
+    },
+    "required": [
+     "symbol"
+    ],
+    "additionalProperties": true
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_strategy",
+   "title": "Read a strategy",
+   "description": "Returns one strategy's lesson, rules and backtest.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "slug": {
+      "type": "string",
+      "description": "A slug from list_strategies."
+     }
+    },
+    "required": [
+     "slug"
+    ],
+    "additionalProperties": true
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_watchlist",
+   "title": "Your watchlist",
+   "description": "Returns your watchlist, with last price and change on Pro.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": true
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "glossary",
+   "title": "Trading glossary",
+   "description": "Returns plain-English definitions of trading terms; leave query out for the whole glossary.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "A term or a phrase, for example VWAP or stop loss."
+     }
+    },
+    "required": [],
+    "additionalProperties": true
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "list_courses",
+   "title": "List courses",
+   "description": "Returns the courses and lessons you can open, and which you have finished.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": true
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "list_strategies",
+   "title": "List strategies",
+   "description": "Returns each library strategy with its level, instrument, summary and backtest stats.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": true
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "search_symbols",
+   "title": "Search symbols",
+   "description": "Returns the symbols that match a name or ticker.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Part of a name or ticker."
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "additionalProperties": true
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "whoami",
+   "title": "Your plan",
+   "description": "Returns your plan and the calls you have left today.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": true
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  }
+ ]
+}
